@@ -1,0 +1,37 @@
+/* ============================================================
+   Full-Stack App (LOYOLA) – style.css
+   Role-based visibility is driven by body classes:
+     .authenticated       → logged in
+     .not-authenticated   → logged out
+     .is-admin            → logged in with Admin role
+   ============================================================ */
+
+/* ---------- Page routing ---------- */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ---------- Auth-based nav visibility ---------- */
+
+/* Hide logged-in items when NOT authenticated */
+body.not-authenticated .role-logged-in  { display: none !important; }
+
+/* Hide logged-out items when authenticated */
+body.authenticated    .role-logged-out  { display: none !important; }
+
+/* Hide admin items unless the body has .is-admin */
+body:not(.is-admin)   .role-admin       { display: none !important; }
+
+/* ---------- General ---------- */
+body {
+  min-height: 100vh;
+}
+
+/* Slightly tighten table rows */
+.table td, .table th {
+  vertical-align: middle;
+}
+
+/* Toast sits above modals */
+.toast-container {
+  z-index: 1100;
+}
